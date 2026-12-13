@@ -199,7 +199,7 @@ else if(k==='kind'){const n=d.text.trim();if(!n)return;S.kind.push({id:uid(),d:t
 else if(k==='refl'){const r={};CATS.forEach(c=>{if(d['r_'+c])r[c]=d['r_'+c]});S.refl[td()]={g:[d.g0,d.g1,d.g2],j:d.j,n:d.n,r};toast(t('saved'))}
 save();render(true)});
 render();
-if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('./sw.js').catch(console.warn);
+if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'}).then(reg => reg.update().catch(()=>{})).catch(console.warn);
 </script>
 </body>
 </html>
