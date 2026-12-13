@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>BARAKAH | بركة</title>
+<meta name="claude:search" content="BARAKAH is a bilingual Arabic and English planner for Muslims to balance worship, family, work, study, growth and kindness during Ramadan and all year. It has a dashboard, daily planner, time-based activity suggestions, habit tracker, kindness log and daily reflection journal. Emerald, gold and cream design with light and dark modes; data stays in the browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbf6e9;--card:#fffdf6;--ink:#17302a;--mut:#56655f;--em:#0f6b4f;--em2:#0a4d39;--onem:#fff;--gold:#a87a1c;--gl:#f3e3b5;--line:#e6dcc2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a16;--card:#14271f;--ink:#f1ead6;--mut:#a9b8b0;--em:#3fbf93;--em2:#2a9a74;--onem:#07241a;--gold:#e0b04f;--gl:#3a3217;--line:#28403a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a16;--card:#14271f;--ink:#f1ead6;--mut:#a9b8b0;--em:#3fbf93;--em2:#2a9a74;--onem:#07241a;--gold:#e0b04f;--gl:#3a3217;--line:#28403a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.app{display:grid;min-height:100vh}
+nav{position:fixed;bottom:0;inset-inline:0;z-index:5;display:flex;background:var(--card);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav .brand{display:none}
+nav a{flex:1;text-align:center;padding:8px 2px;font-size:11px;color:var(--mut);text-decoration:none;border-block-start:3px solid transparent}
+nav a span{display:block;font-size:20px}
+nav a[aria-current=page]{color:var(--em);font-weight:700;border-color:var(--em)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{padding:16px 16px 96px;max-width:980px;width:100%;margin:auto}
+@media(min-width:820px){.app{grid-template-columns:240px 1fr}nav{position:sticky;top:0;height:100vh;flex-direction:column;border-top:0;border-inline-end:2px solid var(--gold);padding:20px 12px;gap:4px}nav .brand{display:block;padding:8px 10px 18px;font-size:22px;font-weight:800;color:var(--em)}nav .brand small{display:block;font-size:12px;font-weight:400;color:var(--mut)}nav a{flex:none;text-align:start;font-size:15px;padding:10px 12px;border:0;border-radius:10px}nav a span{display:inline;margin-inline-end:10px;font-size:18px}nav a[aria-current=page]{background:var(--gl)}main{padding:28px 28px 40px}}
+h1{font-size:26px;margin:0 0 4px;color:var(--em)}h2{font-size:18px;margin:0 0 10px}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.hero{background:linear-gradient(135deg,var(--em2),var(--em));color:var(--onem);border:0;border-bottom:4px solid var(--gold)}
+.hero h1{color:inherit}.hero .sub{color:inherit;opacity:.9;margin:0}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.stat{text-align:center}.stat b{display:block;font-size:28px;color:var(--em)}.stat small{color:var(--mut)}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--line) 0)}
+.ring i{font-style:normal;width:74px;height:74px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--ink)}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--em);background:transparent;color:var(--em);padding:8px 14px;min-height:40px}
+button.p{background:var(--em);color:var(--onem);font-weight:600}
+button.d{border-color:#b3392f;color:#b3392f}
+button[aria-pressed=true]{background:var(--em);color:var(--onem)}
+button.sm{padding:4px 10px;min-height:34px;font-size:14px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;min-height:42px}
+label{display:block;font-weight:600;font-size:14px;margin:8px 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:0 0 auto}.row .grow{flex:1 1 160px}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item .t{flex:1;min-width:0}.done .t b{text-decoration:line-through;opacity:.6}
+.chk{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;flex:none;font-size:18px;line-height:1}
+.chip{display:inline-block;font-size:12px;background:var(--gl);color:var(--ink);border-radius:20px;padding:1px 10px;margin-inline-end:6px}
+.muted{color:var(--mut);font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.toast{position:fixed;inset-inline:0;bottom:84px;text-align:center;pointer-events:none;z-index:9}
+.toast span{background:var(--em2);color:#fff;padding:8px 16px;border-radius:20px;display:none}.toast.on span{display:inline-block}
+.foot{font-size:12px;color:var(--mut);text-align:center;margin-top:20px}
+.bil{font-size:15px}
+</style>
+</head>
+<body>
+<div class="app">
+<nav id="nav" aria-label="Main"></nav>
+<main id="main" tabindex="-1"></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span></span></div>
+<script>
+const CATS=['worship','family','work','study','growth','kindness'];
+const L={en:{tag:'Balance faith, family, work and kindness',dash:'Dashboard',plan:'Planner',act:'Time-to-Action',habits:'Habits',kind:'Kindness',refl:'Reflection',set:'Settings',
+worship:'Worship',family:'Family',work:'Work',study:'Study',growth:'Growth',kindness:'Kindness',
+hi:'As-salamu alaykum',today:'Today’s tasks',prog:'Today’s progress',tasksDone:'Tasks done',habitsDone:'Habits done',kindToday:'Kind acts today',streak:'day streak',
+balance:'Today’s balance',nothing:'Nothing here yet.',add:'Add',save:'Save',edit:'Edit',del:'Delete',cancel:'Cancel',title:'Title',cat:'Category',date:'Date',time:'Time (optional)',
+addTask:'Add a task',editTask:'Edit task',pn:'Planner',hijri:'Hijri date (may differ by a day with moon sighting)',
+tAvail:'How much time do you have?',tEn:'Your energy level',low:'Low',med:'Medium',high:'High',min:'min',sug:'Suggestions for you',shuffle:'Shuffle',toPlan:'Add to plan',didIt:'I did this',
+daily:'Daily',weekly:'Weekly',habitName:'Habit name',type:'Type',target:'Times per week',newHabit:'New habit',thisWeek:'this week',markToday:'Mark today',
+kSug:'Ideas for today',kLog:'Log your own act of kindness',kText:'What did you do?',kTotal:'Total acts',kWeek:'This week',kRecent:'Recent acts',
+gr:'Gratitude (three things)',jr:'Journal',rv:'Self-review (1 low – 5 high)',intent:'Intention for tomorrow',past:'Previous reflections',saved:'Saved',avg:'average',
+lang:'Language',theme:'Theme',auto:'Auto',light:'Light',dark:'Dark',nm:'Your name (optional)',pri:'My priorities (boost suggestions)',reset:'Reset all data',reset2:'Tap again to erase everything',
+note:'Suggestions are general ideas, not religious rulings. Data is saved only in this browser.',added:'Added',logged:'Logged ✓',h1:'Prayers on time',h2:'Quran reading',h3:'Morning & evening dhikr',h4:'Exercise',h5:'Family visit or call'},
+ar:{tag:'وازن بين العبادة والأسرة والعمل والخير',dash:'الرئيسية',plan:'المخطط',act:'وقتك للعمل',habits:'العادات',kind:'الخير',refl:'التأمل',set:'الإعدادات',
+worship:'العبادة',family:'الأسرة',work:'العمل',study:'الدراسة',growth:'التطوير',kindness:'الخير',
+hi:'السلام عليكم',today:'مهام اليوم',prog:'إنجاز اليوم',tasksDone:'مهام منجزة',habitsDone:'عادات منجزة',kindToday:'أعمال خير اليوم',streak:'يوم متتالٍ',
+balance:'توازن يومك',nothing:'لا شيء بعد.',add:'إضافة',save:'حفظ',edit:'تعديل',del:'حذف',cancel:'إلغاء',title:'العنوان',cat:'الفئة',date:'التاريخ',time:'الوقت (اختياري)',
+addTask:'أضف مهمة',editTask:'تعديل المهمة',pn:'المخطط',hijri:'التاريخ الهجري (قد يختلف بيوم حسب رؤية الهلال)',
+tAvail:'كم من الوقت لديك؟',tEn:'مستوى طاقتك',low:'منخفض',med:'متوسط',high:'عالٍ',min:'دقيقة',sug:'اقتراحات لك',shuffle:'اقتراحات أخرى',toPlan:'أضف للخطة',didIt:'أنجزتها',
+daily:'يومية',weekly:'أسبوعية',habitName:'اسم العادة',type:'النوع',target:'مرات في الأسبوع',newHabit:'عادة جديدة',thisWeek:'هذا الأسبوع',markToday:'سجّل اليوم',
+kSug:'أفكار لليوم',kLog:'سجّل عمل خير قمت به',kText:'ماذا فعلت؟',kTotal:'إجمالي الأعمال',kWeek:'هذا الأسبوع',kRecent:'آخر الأعمال',
+gr:'الامتنان (ثلاثة أشياء)',jr:'يوميات',rv:'مراجعة ذاتية (١ ضعيف – ٥ ممتاز)',intent:'نية الغد',past:'تأملات سابقة',saved:'تم الحفظ',avg:'المتوسط',
+lang:'اللغة',theme:'المظهر',auto:'تلقائي',light:'فاتح',dark:'داكن',nm:'اسمك (اختياري)',pri:'أولوياتي (لتحسين الاقتراحات)',reset:'مسح كل البيانات',reset2:'اضغط مرة أخرى للمسح النهائي',
+note:'الاقتراحات أفكار عامة وليست أحكامًا شرعية. تُحفظ البيانات في هذا المتصفح فقط.',added:'تمت الإضافة',logged:'تم التسجيل ✓',h1:'الصلوات في وقتها',h2:'قراءة القرآن',h3:'أذكار الصباح والمساء',h4:'الرياضة',h5:'زيارة أو اتصال بالأهل'}};
+const ACT=[[5,1,'worship','Make a heartfelt personal dua','دعاء شخصي من القلب'],[5,1,'worship','Dhikr with calm breathing','ذكر بهدوء وتنفّس عميق'],[5,1,'family','Send a kind message to a relative','أرسل رسالة طيبة لقريب'],[5,1,'growth','Write three things you’re grateful for','اكتب ثلاثة أشياء تشكر عليها'],[5,2,'kindness','Greet a neighbour or colleague warmly','سلّم على جار أو زميل بابتسامة'],[5,1,'work','Pick your top 3 tasks for tomorrow','اختر أهم ثلاث مهام لغدٍ'],
+[10,1,'worship','Read a page of Quran slowly','اقرأ صفحة من القرآن بتمهل'],[10,2,'family','Call a parent or grandparent','اتصل بوالد أو جدّ'],[10,2,'study','Review notes from your last study session','راجع ملاحظات آخر جلسة دراسة'],[10,3,'growth','Take a brisk walk outdoors','امشِ مشيًا سريعًا في الخارج'],[10,2,'kindness','Donate a small amount to a cause you trust','تبرّع بمبلغ صغير لجهة تثق بها'],[10,1,'growth','Tidy one small space at home','رتّب ركنًا صغيرًا في البيت'],
+[15,2,'worship','Reflect on the meaning of a short surah you know','تأمّل معاني سورة قصيرة تحفظها'],[15,2,'family','Help prepare iftar or a family meal','ساعد في تحضير الإفطار أو وجبة عائلية'],[15,3,'work','One focused deep-work sprint','جلسة عمل مركّزة واحدة'],[15,2,'study','Read 10 pages of a useful book','اقرأ عشر صفحات من كتاب مفيد'],[15,2,'kindness','Check on a friend who may be struggling','اطمئن على صديق قد يمرّ بظرف صعب'],
+[30,2,'worship','Longer Quran reading session','جلسة قراءة قرآن أطول'],[30,3,'family','Play or talk with your children, phone away','العب أو تحدّث مع أطفالك بلا هاتف'],[30,3,'study','Finish one lesson or course module','أكمل درسًا أو وحدة دراسية'],[30,3,'growth','Exercise: strength or cardio','تمرين رياضي'],[30,2,'kindness','Prepare food and share it with someone','جهّز طعامًا وشاركه مع أحد'],
+[60,3,'work','Tackle the hardest task of your week','أنجز أصعب مهمة هذا الأسبوع'],[60,2,'family','Visit a relative or host a family gathering','زر قريبًا أو اجمع العائلة'],[60,3,'kindness','Volunteer time for a local cause','تطوّع بوقتك لخدمة المجتمع'],[60,2,'study','Deep study block with no distractions','جلسة دراسة عميقة بلا مشتتات'],[60,1,'growth','Rest and recharge on purpose','استرح وجدّد طاقتك بقصد'],[60,2,'worship','Quiet time for worship and reflection','وقت هادئ للعبادة والتأمل']];
+const KS=[['Greet someone warmly and sincerely','ألقِ التحية على أحد بصدق ودفء'],['Share water or food with someone in need','شارك الماء أو الطعام مع محتاج'],['Send a thank-you message to someone','أرسل رسالة شكر لأحدهم'],['Help a neighbour with a chore','ساعد جارًا في عمل ما'],['Forgive someone and let it go','سامح أحدًا وتجاوز الأمر'],['Give to a charity you trust','تصدّق لجهة موثوقة'],['Offer to help a colleague or classmate','اعرض مساعدتك على زميل'],['Call someone who is often alone','اتصل بمن يقضي وقتًا طويلًا وحده'],['Speak well of someone who is absent','اذكر غائبًا بخير'],['Pick up litter in your street','التقط النفايات من شارعك'],['Teach someone a skill you have','علّم أحدًا مهارة تتقنها']];
+const K='barakah_v1';
+const td=()=>ds(new Date());
+function ds(d){const z=n=>('0'+n).slice(-2);return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
+function wk(){const d=new Date(),o=(d.getDay()+6)%7;d.setDate(d.getDate()-o);return[...Array(7)].map((_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return ds(x)})}
+const seed=()=>[['h1','daily',1],['h2','daily',1],['h3','daily',1],['h4','weekly',3],['h5','weekly',1]].map((h,i)=>({id:'s'+i,k:h[0],name:'',type:h[1],target:h[2],log:[]}));
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=Object.assign({lang:'en',theme:'auto',name:'',pri:['worship','family'],tasks:[],habits:null,kind:[],refl:{}},S||{});
+if(!S.habits)S.habits=seed();
+let V={planDate:td(),edit:null,tm:15,en:2,seed:0,rs:0};
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const t=k=>(L[S.lang][k]??L.en[k]??k);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let tt;function toast(m){const e=$('#toast');e.firstChild.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1600)}
+function $(s){return document.querySelector(s)}
+const ar=()=>S.lang==='ar',ai=a=>ar()?a[4]:a[3];
+const hn=h=>h.k?t(h.k):h.name;
+function applyTheme(){const r=document.documentElement;r.lang=S.lang;r.dir=ar()?'rtl':'ltr';S.theme==='auto'?r.removeAttribute('data-theme'):r.dataset.theme=S.theme}
+function addTask(title,cat,date,time,done){S.tasks.push({id:uid(),title,cat,date,time:time||'',done:!!done});save()}
+function dt(s){return new Intl.DateTimeFormat(ar()?'ar':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(s+'T00:00:00'))}
+function hij(){try{return new Intl.DateTimeFormat((ar()?'ar-SA':'en')+'-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){return''}}
+const catOpts=sel=>CATS.map(c=>`<option value="${c}"${c===sel?' selected':''}>${t(c)}</option>`).join('');
+const catChip=c=>`<span class="chip">${t(c)}</span>`;
+function hDone(h){const w=wk(),n=h.log.filter(d=>w.includes(d)).length;return h.type==='daily'?h.log.includes(td()):n>=h.target}
+function streak(h){let d=new Date(),n=0;if(!h.log.includes(ds(d)))d.setDate(d.getDate()-1);while(h.log.includes(ds(d))){n++;d.setDate(d.getDate()-1)}return n}
+const wkKind=()=>S.kind.filter(k=>wk().includes(k.d)).length;
+
+function taskRow(x){return `<div class="item ${x.done?'done':''}"><button class="chk ${x.done?'p':''}" data-a="tt" data-id="${x.id}" aria-pressed="${x.done}" aria-label="${esc(x.title)}">${x.done?'✓':''}</button><div class="t"><b>${esc(x.title)}</b><div>${catChip(x.cat)}<span class="muted">${x.time||''}</span></div></div>`+(V.v==='plan'?`<button class="sm" data-a="te" data-id="${x.id}">${t('edit')}</button><button class="sm d" data-a="td" data-id="${x.id}">${t('del')}</button>`:'')+`</div>`}
+
+function vDash(){const tk=S.tasks.filter(x=>x.date===td()),dn=tk.filter(x=>x.done).length,dh=S.habits.filter(h=>h.type==='daily'),hd=dh.filter(h=>hDone(h)).length,kn=S.kind.filter(k=>k.d===td()).length;
+const tot=tk.length+dh.length,p=tot?Math.round((dn+hd)/tot*100):0;
+const bal=CATS.map(c=>{const a=tk.filter(x=>x.cat===c),b=a.filter(x=>x.done).length;return `<div class="item"><div class="t">${t(c)}</div><div style="width:45%"><div class="bar" role="img" aria-label="${t(c)} ${b}/${a.length}"><i style="width:${a.length?b/a.length*100:0}%"></i></div></div><span class="muted">${b}/${a.length}</span></div>`}).join('');
+return `<div class="card hero"><h1>${t('hi')}${S.name?', '+esc(S.name):''} 🌙</h1><p class="sub">${dt(td())}<br><small>${hij()}</small></p></div>
+<div class="grid g2"><div class="card stat"><div class="ring" style="--p:${p}"><i>${p}%</i></div><h2>${t('prog')}</h2></div>
+<div class="grid g4" style="margin:0"><div class="card stat"><b>${dn}/${tk.length}</b><small>${t('tasksDone')}</small></div><div class="card stat"><b>${hd}/${dh.length}</b><small>${t('habitsDone')}</small></div><div class="card stat"><b>${kn}</b><small>${t('kindToday')}</small></div></div></div>
+<div class="grid g2"><div class="card"><h2>${t('today')}</h2>${tk.length?tk.sort((a,b)=>a.time.localeCompare(b.time)).map(taskRow).join(''):`<p class="muted">${t('nothing')}</p>`}<a href="#plan" class="btn" style="display:inline-block;margin-top:8px;text-decoration:none">+ ${t('addTask')}</a></div>
+<div class="card"><h2>${t('habits')}</h2>${S.habits.map(h=>`<div class="item ${hDone(h)?'done':''}"><button class="chk ${h.log.includes(td())?'p':''}" data-a="hm" data-id="${h.id}" aria-pressed="${h.log.includes(td())}" aria-label="${esc(hn(h))}">${h.log.includes(td())?'✓':''}</button><div class="t"><b>${esc(hn(h))}</b></div></div>`).join('')}</div></div>
+<div class="card"><h2>${t('balance')}</h2>${bal}</div>`}
+
+function vPlan(){const d=V.planDate,e=V.edit&&S.tasks.find(x=>x.id===V.edit),tk=S.tasks.filter(x=>x.date===d).sort((a,b)=>a.time.localeCompare(b.time));
+return `<h1>${t('plan')}</h1><p class="sub">${dt(d)}</p>
+<form class="card" data-f="task"><h2>${e?t('editTask'):t('addTask')}</h2><label for="ti">${t('title')}</label><input id="ti" name="title" required maxlength="120" value="${e?esc(e.title):''}">
+<div class="row"><div class="grow"><label for="ca">${t('cat')}</label><select id="ca" name="cat">${catOpts(e?e.cat:'worship')}</select></div><div class="grow"><label for="da">${t('date')}</label><input id="da" type="date" name="date" required value="${e?e.date:d}"></div><div class="grow"><label for="tm">${t('time')}</label><input id="tm" type="time" name="time" value="${e?e.time:''}"></div></div>
+<div class="row" style="margin-top:12px"><button class="p">${e?t('save'):t('add')}</button>${e?`<button type="button" data-a="ce">${t('cancel')}</button>`:''}</div></form>
+<div class="card"><div class="row"><button class="sm" data-a="pd" data-v="-1" aria-label="−1">${ar()?'›':'‹'}</button><input type="date" class="grow" aria-label="${t('date')}" value="${d}" data-a="pdi"><button class="sm" data-a="pd" data-v="1" aria-label="+1">${ar()?'‹':'›'}</button><button class="sm" data-a="pd" data-v="0">${t('today').split(' ')[0]}</button></div>
+${tk.length?tk.map(taskRow).join(''):`<p class="muted">${t('nothing')}</p>`}</div>`}
+
+function suggest(){const pr=S.pri,m=ACT.filter(a=>a[0]<=V.tm&&a[1]<=V.en).map((a,i)=>({a,s:(a[0]===V.tm?4:a[0]===Math.max(...ACT.filter(x=>x[0]<=V.tm).map(x=>x[0]))?3:0)+(pr.includes(a[2])?3:0)+(a[1]===V.en?1:0)+((i*7+V.seed*13)%10)/6}));return m.sort((x,y)=>y.s-x.s).slice(0,5).map(o=>o.a)}
+function vAct(){const ch=(arr,cur,k,fmt)=>arr.map(v=>`<button data-a="${k}" data-v="${v}" aria-pressed="${v===cur}">${fmt(v)}</button>`).join('');
+const list=suggest();
+return `<h1>${t('act')}</h1><p class="sub">${t('tag')}</p>
+<div class="card"><h2>${t('tAvail')}</h2><div class="row">${ch([5,10,15,30,60],V.tm,'tm',v=>v+' '+t('min'))}</div><h2 style="margin-top:14px">${t('tEn')}</h2><div class="row">${ch([1,2,3],V.en,'en',v=>t(['','low','med','high'][v]))}</div></div>
+<div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">${t('sug')}</h2><button class="sm" data-a="sh">🔀 ${t('shuffle')}</button></div>
+${list.map((a,i)=>`<div class="card">${catChip(a[2])}<span class="muted">${a[0]} ${t('min')}</span><p style="font-size:18px;margin:6px 0 10px"><b>${esc(ai(a))}</b></p><div class="row"><button class="p sm" data-a="sp" data-v="${ACT.indexOf(a)}">${t('didIt')}</button><button class="sm" data-a="sa" data-v="${ACT.indexOf(a)}">${t('toPlan')}</button></div></div>`).join('')}`}
+
+function vHab(){return `<h1>${t('habits')}</h1><p class="sub">${t('daily')} · ${t('weekly')}</p>
+<form class="card" data-f="habit"><h2>${t('newHabit')}</h2><div class="row"><div class="grow"><label for="hn">${t('habitName')}</label><input id="hn" name="name" required maxlength="60"></div><div><label for="ht">${t('type')}</label><select id="ht" name="type"><option value="daily">${t('daily')}</option><option value="weekly">${t('weekly')}</option></select></div><div><label for="hg">${t('target')}</label><input id="hg" name="target" type="number" min="1" max="7" value="3" style="width:90px"></div></div><button class="p" style="margin-top:12px">${t('add')}</button></form>
+${S.habits.map(h=>{const n=h.log.filter(d=>wk().includes(d)).length,pr=h.type==='daily'?n/7:Math.min(1,n/h.target);return `<div class="card"><div class="row" style="justify-content:space-between"><div><b>${esc(hn(h))}</b> ${catChip(h.type)}</div><div><button class="sm ${h.log.includes(td())?'p':''}" data-a="hm" data-id="${h.id}" aria-pressed="${h.log.includes(td())}">${h.log.includes(td())?'✓ ':''}${t('markToday')}</button> <button class="sm d" data-a="hd" data-id="${h.id}">${t('del')}</button></div></div>
+<div class="bar" style="margin:10px 0 4px" role="img" aria-label="${n}"><i style="width:${pr*100}%"></i></div><span class="muted">${n}/${h.type==='daily'?7:h.target} ${t('thisWeek')}${h.type==='daily'?' · 🔥 '+streak(h)+' '+t('streak'):''}</span></div>`}).join('')}`}
+Object.assign(L.en,{daily:'Daily',weekly:'Weekly'});
+
+function vKind(){const i=(Math.floor(Date.now()/864e5))%KS.length,ideas=[0,1,2,3].map(j=>KS[(i+j*3)%KS.length]);
+return `<h1>${t('kind')}</h1><p class="sub">${t('kSug')}</p><div class="grid g4"><div class="card stat"><b>${S.kind.length}</b><small>${t('kTotal')}</small></div><div class="card stat"><b>${wkKind()}</b><small>${t('kWeek')}</small></div></div>
+<div class="card"><h2>${t('kSug')}</h2>${ideas.map((k,j)=>`<div class="item"><div class="t">${esc(k[+ar()])}</div><button class="sm p" data-a="kl" data-v="${(i+j*3)%KS.length}">${t('didIt')}</button></div>`).join('')}</div>
+<form class="card" data-f="kind"><h2>${t('kLog')}</h2><label for="kt">${t('kText')}</label><input id="kt" name="text" required maxlength="140"><button class="p" style="margin-top:12px">${t('add')}</button></form>
+<div class="card"><h2>${t('kRecent')}</h2>${S.kind.length?S.kind.slice(-8).reverse().map(k=>`<div class="item"><div class="t">${esc(k.text)}<div class="muted">${dt(k.d)}</div></div><button class="sm d" data-a="kd" data-id="${k.id}">${t('del')}</button></div>`).join(''):`<p class="muted">${t('nothing')}</p>`}</div>`}
+
+function vRefl(){const r=S.refl[td()]||{g:['','',''],j:'',n:'',r:{}},past=Object.keys(S.refl).filter(d=>d!==td()).sort().reverse().slice(0,5);
+const avg=o=>{const v=Object.values(o||{}).map(Number).filter(Boolean);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):'–'};
+return `<h1>${t('refl')}</h1><p class="sub">${dt(td())}</p><form class="card" data-f="refl"><h2>${t('gr')}</h2>${[0,1,2].map(i=>`<input name="g${i}" aria-label="${t('gr')} ${i+1}" maxlength="140" style="margin-bottom:8px" value="${esc(r.g[i]||'')}">`).join('')}
+<label for="jr">${t('jr')}</label><textarea id="jr" name="j" rows="5">${esc(r.j)}</textarea>
+<h2 style="margin-top:14px">${t('rv')}</h2><div class="grid g2">${CATS.map(c=>`<div class="row"><label for="r_${c}" class="grow" style="margin:0">${t(c)}</label><select id="r_${c}" name="r_${c}" style="width:90px"><option value="">–</option>${[1,2,3,4,5].map(n=>`<option${r.r[c]==n?' selected':''}>${n}</option>`).join('')}</select></div>`).join('')}</div>
+<label for="in">${t('intent')}</label><input id="in" name="n" maxlength="140" value="${esc(r.n)}"><button class="p" style="margin-top:12px">${t('save')}</button></form>
+${past.length?`<div class="card"><h2>${t('past')}</h2>${past.map(d=>{const x=S.refl[d];return `<div class="item"><div class="t"><b>${dt(d)}</b><div class="muted">${esc((x.j||x.g.filter(Boolean).join(' · ')).slice(0,120))}</div></div><span class="chip">${avg(x.r)} ${t('avg')}</span></div>`}).join('')}</div>`:''}`}
+
+function vSet(){const b=(k,v,l)=>`<button data-a="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${l}</button>`;
+return `<h1>${t('set')}</h1><div class="card"><h2>${t('lang')}</h2><div class="row">${b('lang','en','English')}${b('lang','ar','العربية')}</div><h2 style="margin-top:14px">${t('theme')}</h2><div class="row">${b('theme','auto',t('auto'))}${b('theme','light','☀ '+t('light'))}${b('theme','dark','🌙 '+t('dark'))}</div></div>
+<div class="card"><label for="nm">${t('nm')}</label><input id="nm" value="${esc(S.name)}" maxlength="40" data-a="nm"><h2 style="margin-top:14px">${t('pri')}</h2><div class="row">${CATS.map(c=>`<button data-a="pr" data-v="${c}" aria-pressed="${S.pri.includes(c)}">${t(c)}</button>`).join('')}</div></div>
+<div class="card"><button class="d" data-a="rs">${V.rs?t('reset2'):t('reset')}</button></div>`}
+
+const VIEWS={dash:[vDash,'🏠'],plan:[vPlan,'🗓'],act:[vAct,'⏱'],habits:[vHab,'✅'],kind:[vKind,'💚'],refl:[vRefl,'📖'],set:[vSet,'⚙']};
+function render(keep){const h=location.hash.slice(1);V.v=VIEWS[h]?h:'dash';applyTheme();document.title='BARAKAH | بركة';
+$('#nav').innerHTML=`<div class="brand">BARAKAH | بركة<small>${t('tag')}</small></div>`+Object.keys(VIEWS).map(k=>`<a href="#${k}"${k===V.v?' aria-current="page"':''}><span aria-hidden="true">${VIEWS[k][1]}</span>${t(k==='refl'?'refl':k)}</a>`).join('');
+$('#main').innerHTML=VIEWS[V.v][0]()+`<p class="foot">${t('note')}</p>`;if(!keep)window.scrollTo(0,0)}
+addEventListener('hashchange',()=>{V.rs=0;render()});
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='INPUT')return;const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v;let nk=true;
+const T=()=>S.tasks.find(x=>x.id===id),H=()=>S.habits.find(x=>x.id===id);
+if(a==='tt'){T().done=!T().done}
+else if(a==='te'){V.edit=id;nk=false}else if(a==='ce'){V.edit=null}
+else if(a==='td'){S.tasks=S.tasks.filter(x=>x.id!==id);toast(t('del')+' ✓')}
+else if(a==='pd'){const d=new Date(V.planDate+'T00:00:00');v==='0'?d.setTime(Date.now()):d.setDate(d.getDate()+ +v);V.planDate=ds(d)}
+else if(a==='tm')V.tm=+v;else if(a==='en')V.en=+v;else if(a==='sh')V.seed++;
+else if(a==='sp'){const x=ACT[v];addTask(ai(x),x[2],td(),'',true);toast(t('logged'))}
+else if(a==='sa'){const x=ACT[v];addTask(ai(x),x[2],td(),'',false);toast(t('added'))}
+else if(a==='hm'){const h=H(),i=h.log.indexOf(td());i<0?h.log.push(td()):h.log.splice(i,1)}
+else if(a==='hd'){S.habits=S.habits.filter(x=>x.id!==id)}
+else if(a==='kl'){S.kind.push({id:uid(),d:td(),text:KS[v][+ar()]});toast(t('logged'))}
+else if(a==='kd'){S.kind=S.kind.filter(x=>x.id!==id)}
+else if(a==='lang'||a==='theme'){S[a]=v}
+else if(a==='pr'){S.pri=S.pri.includes(v)?S.pri.filter(x=>x!==v):[...S.pri,v]}
+else if(a==='rs'){if(V.rs){localStorage.removeItem(K);S={lang:S.lang,theme:S.theme,name:'',pri:['worship','family'],tasks:[],habits:seed(),kind:[],refl:{}};V.rs=0}else V.rs=1}
+else return;
+save();render(nk)});
+document.addEventListener('change',e=>{const i=e.target;if(i.dataset.a==='pdi'&&i.value){V.planDate=i.value;render(true)}});
+document.addEventListener('input',e=>{if(e.target.dataset.a==='nm'){S.name=e.target.value;save()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.f,d=Object.fromEntries(new FormData(f));
+if(k==='task'){const ti=d.title.trim();if(!ti)return;if(V.edit){Object.assign(S.tasks.find(x=>x.id===V.edit),{title:ti,cat:d.cat,date:d.date,time:d.time});V.edit=null}else addTask(ti,d.cat,d.date,d.time,false);V.planDate=d.date;toast(t('saved'))}
+else if(k==='habit'){const n=d.name.trim();if(!n)return;S.habits.push({id:uid(),k:'',name:n,type:d.type,target:Math.min(7,Math.max(1,+d.target||1)),log:[]});toast(t('added'))}
+else if(k==='kind'){const n=d.text.trim();if(!n)return;S.kind.push({id:uid(),d:td(),text:n});toast(t('logged'))}
+else if(k==='refl'){const r={};CATS.forEach(c=>{if(d['r_'+c])r[c]=d['r_'+c]});S.refl[td()]={g:[d.g0,d.g1,d.g2],j:d.j,n:d.n,r};toast(t('saved'))}
+save();render(true)});
+render();
+</script>
+</body>
+</html>
